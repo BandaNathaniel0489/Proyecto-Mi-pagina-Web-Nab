@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarCare Hospital - Sistema de Gestión</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: rgb(240, 244, 248); /* Fondo azul-grisáceo muy premium */
+  margin: 0;
+  color: rgb(40, 50, 65);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- HEADER EVOLUCIONADO --- */
+header {
+  background: linear-gradient(135deg, rgb(10, 34, 64) 0%, rgb(18, 54, 96) 100%);
+  padding: 40px 50px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(10, 34, 64, 0.15);
+  border-bottom: 3px solid rgb(61, 169, 228); 
+}
+
+header h2 {
+  color: rgb(255, 255, 255);
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; 
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+header h2 span {
+  color: rgb(61, 169, 228); 
+}
+
+header img {
+  max-height: 150px; 
+  width: auto;
+  filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.3));
+  transition: max-height 0.3s ease; 
+}
+
+/* --- CONTENEDOR PRINCIPAL FLOTANTE --- */
+.main-container {
+  max-width: 1400px; 
+  width: 95%;
+  margin: 40px auto;
+  background-color: rgb(255, 255, 255);
+  border-radius: 16px; 
+  box-shadow: 0 12px 40px rgba(10, 34, 64, 0.08); 
+  display: flex;
+  overflow: hidden; 
+  flex: 1; 
+}
+
+/* --- MENÚ LATERAL --- */
+nav {
+  width: 20%; 
+  background-color: rgb(248, 250, 253);
+  border-right: 1px solid rgb(225, 232, 240);
+  padding: 40px 0;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li {
+  margin-bottom: 8px;
+  padding: 0 20px;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: rgb(70, 85, 105);
+  text-decoration: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background-color: rgba(255, 59, 48, 0.05); 
+  color: rgb(255, 59, 48);
+  padding-left: 25px; 
+}
+
+nav a.activo {
+  background-color: rgba(61, 169, 228, 0.12); 
+  color: rgb(10, 34, 64);
+  font-weight: 600;
+  padding-left: 25px;
+  border-left: 4px solid rgb(61, 169, 228); 
+}
+
+/* --- ÁREA DE CONTENIDO --- */
+article {
+  width: 80%; 
+  padding: 50px 40px;
+  min-height: 450px;
+  background-color: rgb(255, 255, 255);
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: rgb(10, 34, 64);
+  font-size: 38px; 
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+h1 {
+  border-bottom: 2px solid rgb(240, 244, 248);
+  padding-bottom: 15px;
+  position: relative;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 80px; 
+  height: 3px; 
+  background-color: rgb(61, 169, 228);
+}
+
+.texto-descripcion {
+  line-height: 1.8;
+  color: rgb(85, 100, 115);
+  font-size: 17px; 
+  font-weight: 300;
+  margin-bottom: 30px;
+}
+
+.pestana-contenido {
+  display: none;
+  animation: fadeIn 0.5s ease-in-out; 
+}
+
+.pestana-contenido.activa {
+  display: block;
+}
+
+/* 👇 NUEVO ESTILO DE TABLAS DE ALTA GAMA */
+.contenedor-tabla {
+  width: 100%;
+  overflow-x: auto; /* Permite scroll horizontal si la tabla es muy ancha */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid rgb(225, 232, 240);
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: rgb(10, 34, 64);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 16px 12px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgb(235, 240, 245);
+  color: rgb(60, 75, 95);
+  white-space: nowrap; /* Evita que los textos largos rompan la celda en saltos rústicos */
+}
+
+tr:nth-child(even) {
+  background-color: rgb(248, 250, 253); /* Zebra striping */
+}
+
+tr:hover {
+  background-color: rgba(61, 169, 228, 0.05); /* Efecto hover en filas */
+}
+
+code {
+  background-color: rgb(240, 244, 248);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  color: rgb(18, 54, 96);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- FOOTER ELEGANTE --- */
+footer {
+  background-color: rgb(10, 34, 64);
+  padding: 35px 50px; 
+  color: rgb(200, 210, 225);
+  font-size: 14px; 
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-content {
+  max-width: 1400px; 
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p {
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+footer .datos-alumno {
+  text-align: right;
+  line-height: 1.6; 
+}
+
+footer strong {
+  color: #fff;
+}
+
+/* --- RESPONSIVO PARA MÓVILES --- */
+@media (max-width: 850px) {
+  header {
+    flex-direction: column;
+    gap: 20px; 
+    text-align: center;
+    padding: 30px; 
+  }
+  header h2 {
+    font-size: 30px; 
+  }
+  header img {
+    max-height: 100px; 
+  }
+  .main-container {
+    flex-direction: column;
+    margin: 20px auto;
+  }
+  nav {
+    width: 100%;
+    padding: 20px 10px;
+    border-right: none;
+    border-bottom: 1px solid rgb(225, 232, 240);
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px; 
+  }
+  nav ul li {
+    padding: 0;
+    margin-bottom: 0;
+  }
+  nav a {
+    font-size: 15px; 
+    padding: 12px 18px; 
+  }
+  nav a.activo {
+    border-left: none;
+    border-bottom: 4px solid rgb(61, 169, 228); 
+    padding-left: 18px;
+  }
+  article {
+    width: 100%;
+    padding: 20px;
+  }
+  h1, h2 {
+    font-size: 32px; 
+  }
+  .texto-descripcion {
+    font-size: 16px; 
+  }
+  .footer-content {
+    flex-direction: column;
+    gap: 20px; 
+    text-align: center;
+  }
+  footer .datos-alumno {
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Star<span>Care</span> Hospital</h2>
+  <img src="hosp.png" alt="Logo StarCare"> 
+</header>
+
+<div class="main-container">
+  
+  <nav>
+    <ul>
+      <li><a class="activo" onclick="cambiarPestaña(event, 'inicio')">Inicio</a></li>
+      <li><a onclick="cambiarPestaña(event, 'seccion-pacientes')">Pacientes</a></li>
+      <li><a onclick="cambiarPestaña(event, 'seccion-personal')">Personal</a></li>
+      <li><a onclick="cambiarPestaña(event, 'seccion-inventario')">Inventario</a></li>
+      <li><a onclick="cambiarPestaña(event, 'seccion-citas')">Citas</a></li>
+    </ul>
+  </nav>
+  
+  <article>
+    
+    <div id="inicio" class="pestana-contenido activa">
+      <h1>Bienvenido a StarCare</h1>
+      <p class="texto-descripcion">
+        En <strong>StarCare Hospital</strong> redefinimos los estándares de la atención médica a través de la innovación y la empatía. 
+        Nos tomamos su salud con la máxima seriedad, garantizando un entorno hospitalario de vanguardia tecnológica fusionado con un trato humano y sumamente cálido. 
+        Con nuestro selecto cuerpo de médicos especialistas y cobertura total de emergencias las 24 horas, diseñamos un espacio seguro donde usted y su familia siempre estarán en las manos correctas.
+      </p>
+    </div>
+
+    <div id="seccion-pacientes" class="pestana-contenido">
+      <h2>Gestión de Pacientes</h2>
+      <p class="texto-descripcion">
+        Bienvenido al ecosistema centralizado de pacientes. Desde este módulo clínico optimizado podrá aperturar nuevos expedientes médicos, auditar el histórico confidencial de consultas previas, supervisar recetas farmacológicas emitidas y actualizar en tiempo real el estatus de disponibilidad en las salas de hospitalización.
+      </p>
+      
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>id_paciente</th>
+              <th>nombre</th>
+              <th>apellidos</th>
+              <th>genero</th>
+              <th>fecha_nacimiento</th>
+              <th>tipo_sangre</th>
+              <th>contacto_emergencia</th>
+              <th>seguro_social</th>
+              <th>medico_asignado</th>
+              <th>motivo</th>
+              <th>habitacion</th>
+              <th>medicamento</th>
+              <th>observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>001</td><td>Juan</td><td>Perez Ruiz</td><td>H</td><td>2007-10-07</td><td>A-</td><td>656-391-6719</td><td>Si</td><td>D-101</td><td>Hipertension leve</td><td>101</td><td>Enalapril 10mg/dia</td><td>Dieta baja en sodio</td></tr>
+            <tr><td>002</td><td>Pedro</td><td>Espinoza</td><td>H</td><td>1992-11-22</td><td>A-</td><td>656-019-5582</td><td>Si</td><td>D-107</td><td>Migraña tensional</td><td>205</td><td>Rizatriptán y reposo</td><td>Evitar luces intensas</td></tr>
+            <tr><td>003</td><td>Jorge Luiz</td><td>Borge</td><td>H</td><td>1985-12-04</td><td>B+</td><td>656-555-0177</td><td>Si</td><td>D-104</td><td>Hernia Inguinal</td><td>102</td><td>Cirugia Programada</td><td>Ayuno de 8 horas</td></tr>
+            <tr><td>004</td><td>Ana</td><td>Victoria Gmz</td><td>M</td><td>2005-01-15</td><td>O-</td><td>656-710-0102</td><td>Si</td><td>D-102</td><td>Cuadro viral</td><td>Pediatria A</td><td>Paracetamol y liquidos</td><td>Reposo por 3 dias</td></tr>
+            <tr><td>005</td><td>Roberto</td><td>Gomez Bolaños</td><td>H</td><td>1960-02-21</td><td>AB+</td><td>656-192-0145</td><td>No</td><td>D-104</td><td>Seguimiento presion</td><td>Pediatra B</td><td>Mantener dosis actual</td><td>Paciente estable</td></tr>
+            <tr><td>006</td><td>Sofia</td><td>Castro Rivan</td><td>M</td><td>1998-05-06</td><td>O+</td><td>656-487-0133</td><td>Si</td><td>D-110</td><td>Control Crecimiento</td><td>Quirofano 1</td><td>Multivitaminico</td><td>Peso y talla normal</td></tr>
+            <tr><td>007</td><td>Miguel</td><td>Perez Mendoza</td><td>H</td><td>1982-10-09</td><td>A+</td><td>656-199-1012</td><td>No</td><td>D-103</td><td>Dermatitis</td><td>302</td><td>Crema con hidrocortisona</td><td>No exponer al sol</td></tr>
+            <tr><td>008</td><td>Lucia</td><td>Mendez Soto</td><td>M</td><td>1990-09-14</td><td>B-</td><td>656-199-1112</td><td>No</td><td>D-106</td><td>Embarazo 12 semanas</td><td>105</td><td>Acido folico y hierro</td><td>Cita en un mes</td></tr>
+            <tr><td>009</td><td>David</td><td>Bowie Jones</td><td>H</td><td>1975-03-23</td><td>B+</td><td>656-710-1085</td><td>Si</td><td>D-105</td><td>Acné Quístico</td><td>Ginecologia</td><td>Isotretinoina</td><td>Requiere analisis de sangre</td></tr>
+            <tr><td>010</td><td>Carmen</td><td>Salinas Lozano</td><td>M</td><td>1975-10-10</td><td>AB-</td><td>656-583-2183</td><td>Si</td><td>D-108</td><td>Bronquitis</td><td>210</td><td>Salbutamol inhalado</td><td>Dejar de fumar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="seccion-personal" class="pestana-contenido">
+      <h2>Control de Cuerpo Médico</h2>
+      <p class="texto-descripcion">
+        Panel de administración de recursos humanos de StarCare. Supervise con precisión las jornadas laborales del personal de enfermería, los roles de médicos de guardia en urgencias, disponibilidad de cirujanos y la asignación estratégica de quirófanos de alta complejidad.
+      </p>
+      
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>id_medico</th>
+              <th>nombre</th>
+              <th>apellido</th>
+              <th>especialidad</th>
+              <th>cedula</th>
+              <th>turno</th>
+              <th>habitacion</th>
+              <th>telefono</th>
+              <th>email</th>
+              <th>rfc</th>
+              <th>contacto_emergencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>D-101</td><td>Ricardo</td><td>Arjona</td><td>Cardiología</td><td>1234567</td><td>Matutino</td><td>101</td><td>656-555-9001</td><td>r.arjona@hospital.com</td><td>ARJR 8000101 H12</td><td>Adria 555-1234</td></tr>
+            <tr><td>D-102</td><td>Beatriz</td><td>Pinzon</td><td>Pediatra</td><td>2345678</td><td>Vespertino</td><td>Pediatra A</td><td>656-105-9002</td><td>b.pinzon@hospital.com</td><td>PIZB 960123 M98</td><td>555-5678</td></tr>
+            <tr><td>D-103</td><td>Gregory</td><td>House</td><td>Diagnóstico</td><td>3456789</td><td>Nocturno</td><td>105</td><td>656-487-9003</td><td>g.house@hospital.com</td><td>HOUM 590515 H01</td><td>555-4321</td></tr>
+            <tr><td>D-104</td><td>Meredith</td><td>Grey</td><td>Cirugía</td><td>567890</td><td>Matutino</td><td>Pediatra B</td><td>656-338-9004</td><td>m.grey@hospital.com</td><td>GREM 730214 M22</td><td>555-3765</td></tr>
+            <tr><td>D-105</td><td>Shaun</td><td>Perez</td><td>Cirugía</td><td>5678910</td><td>Vespertino</td><td>105</td><td>656-819-9005</td><td>s.murphy@hospital.com</td><td>MURS 920810 HSS</td><td>555-2468</td></tr>
+            <tr><td>D-106</td><td>Juana</td><td>De Asbaje</td><td>Ginecología</td><td>6789120</td><td>Nocturno</td><td>Ginecología</td><td>656-240-9006</td><td>j.asbaje@hospital.com</td><td>ASBJ 651112 M10</td><td>555-1357</td></tr>
+            <tr><td>D-107</td><td>Stephen</td><td>Strange</td><td>Neurocirugía</td><td>7891230</td><td>Matutino</td><td>205</td><td>656-111-9007</td><td>s.strange@hospital.com</td><td>STRS 700620 HLL</td><td>555-9988</td></tr>
+            <tr><td>D-108</td><td>Dana</td><td>Scully</td><td>Patología</td><td>8912340</td><td>Nocturno</td><td>210</td><td>656-500-9008</td><td>d.scully@hospital.com</td><td>SCUD 640223 M94</td><td>555-8766</td></tr>
+            <tr><td>D-109</td><td>John</td><td>Watson</td><td>Medicina</td><td>9123450</td><td>Matutino</td><td>102</td><td>656-407-9009</td><td>j.watson@hospital.com</td><td>WATJ 720504 H33</td><td>555-4433</td></tr>
+            <tr><td>D-110</td><td>Elizabeth</td><td>Blackwell</td><td>Dermatología</td><td>1230456</td><td>Vespertino</td><td>Quirófano 1</td><td>656-316-9010</td><td>e.blackwell@hospital.com</td><td>BLAE 8110203 M00</td><td>555-2211</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="seccion-inventario" class="pestana-contenido">
+      <h2>Inventario Automático y Farmacia</h2>
+      <p class="texto-descripcion">
+        Control absoluto de insumos hospitalarios. Monitoree de forma predictiva el stock físico y digital de medicamentos controlados, materiales quirúrgicos de esterilización, reactivos de laboratorio y el estado operativo del equipamiento biomédico del hospital.
+      </p>
+      
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>id_consumo</th>
+              <th>producto</th>
+              <th>categoria</th>
+              <th>stock</th>
+              <th>unidad</th>
+              <th>precio</th>
+              <th>fecha_caducidad</th>
+              <th>proveedor</th>
+              <th>contacto</th>
+              <th>cantidad_por_unidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>inv-001</td><td>Paracetamol 500mg</td><td>Analgesico</td><td>500</td><td>Tabletas</td><td>0.5</td><td>2027-12-31</td><td>PharmaCorp</td><td>555-010-11 / ventas@Pharma.com</td><td>Caja c/20 tab</td></tr>
+            <tr><td>inv-002</td><td>Enalapril 10mg</td><td>Hipertensivo</td><td>120</td><td>Tabletas</td><td>1.2</td><td>2026-08-15</td><td>VidaSana</td><td>555-022-33 / pedidos@vidasana.com</td><td>Caja c/30 tab</td></tr>
+            <tr><td>inv-003</td><td>Insulina Glargina</td><td>Diabetes</td><td>45</td><td>Frasco/Vial</td><td>25.0</td><td>2026-03-20</td><td>BioLab</td><td>555-099-88 / lab@biolab.com</td><td>Frasco 10ml</td></tr>
+            <tr><td>inv-004</td><td>Guantes de latex</td><td>Material</td><td>1000</td><td>Pares</td><td>0.15</td><td>2029-01-01</td><td>MedSupplies</td><td>555-044-55 / info@medsupplies.com</td><td>Caja c/100 pz</td></tr>
+            <tr><td>inv-005</td><td>Alcohol Etilico 70%</td><td>Antiséptico</td><td>30</td><td>Litros</td><td>4.0</td><td>2026-11-11</td><td>ChemLine</td><td>555-077-22 / ventas@chemline.com</td><td>Garrafa 5L</td></tr>
+            <tr><td>inv-006</td><td>Amoxicilina 500mg</td><td>Antibiotico</td><td>200</td><td>Capsulas</td><td>0.8</td><td>2026-10-05</td><td>PharmaCorp</td><td>555-010-11 / ventas@Pharma.com</td><td>Caja c/12 tab</td></tr>
+            <tr><td>inv-007</td><td>Jeringas 5ml</td><td>Material</td><td>1500</td><td>Unidad</td><td>0.1</td><td>2030-03-12</td><td>MedSupplies</td><td>555-044-55 / info@medsupplies.com</td><td>Caja c/50 pz</td></tr>
+            <tr><td>inv-008</td><td>Salbutamol Aerosol</td><td>Inhalado</td><td>60</td><td>Dosis</td><td>12.5</td><td>2027-02-28</td><td>RespiraOk</td><td>555-088-44 / pedidos@respira.com</td><td>Frasco 200 dosis</td></tr>
+            <tr><td>inv-009</td><td>Gasa Esteril 10x10</td><td>Material</td><td>2000</td><td>Sobres</td><td>0.05</td><td>2030-06-20</td><td>CareTex</td><td>555-010-11 / Sales@caretex.com</td><td>Paquete c/100 pz</td></tr>
+            <tr><td>inv-010</td><td>Hidrocortisona</td><td>Tópico</td><td>85</td><td>Tubos</td><td>7.0</td><td>2026-12-15</td><td>SkinHealth</td><td>555-066-11 / skin@health.com</td><td>Tubo 30g</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="seccion-citas" class="pestana-contenido">
+      <h2>Central de Citas y Agendamiento</h2>
+      <p class="texto-descripcion">
+        Optimización del tiempo de consulta. Coordine de forma inteligente la asignación horaria entre pacientes y especialistas, gestione reprogramaciones instantáneas, disminuya los tiempos de espera en salas de recepción y administre alertas prioritarias para urgencias médicas.
+      </p>
+      
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>id_cita</th>
+              <th>paciente</th>
+              <th>medico</th>
+              <th>fecha_hora</th>
+              <th>consultorio</th>
+              <th>estado</th>
+              <th>costo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>C-001</td><td>Juan Perez Ruiz</td><td>Ricardo Arjona</td><td>2024-06-01 09:00</td><td>101</td><td>Completada</td><td>500</td></tr>
+            <tr><td>C-002</td><td>Pedro Espinoza</td><td>Beatriz Pinzon</td><td>2024-06-01 10:30</td><td>205</td><td>Completada</td><td>850</td></tr>
+            <tr><td>C-003</td><td>Jorge Ruiz Borja</td><td>Gregory House</td><td>2024-06-01 11:00</td><td>102</td><td>Cancelado</td><td>0</td></tr>
+            <tr><td>C-004</td><td>Ana Victoria Gmz</td><td>Meredith Grey</td><td>2024-06-02 08:00</td><td>Pediatría A</td><td>Programada</td><td>450</td></tr>
+            <tr><td>C-005</td><td>Roberto Gomez Bolaños</td><td>Shaun Perez</td><td>2024-06-02 12:00</td><td>Pediatría B</td><td>Completada</td><td>2500</td></tr>
+            <tr><td>C-006</td><td>Sofía Castro Rivon</td><td>Juana De Asbaje</td><td>2024-06-03 16:00</td><td>Quirófano 1</td><td>Programada</td><td>600</td></tr>
+            <tr><td>C-007</td><td>Miguel Perez Mendoza</td><td>Stephen Strange</td><td>2024-06-03 17:30</td><td>302</td><td>Completada</td><td>700</td></tr>
+            <tr><td>C-008</td><td>Lucia Mendez Soto</td><td>Dana Scully</td><td>2024-06-04 09:00</td><td>105</td><td>Programada</td><td>350</td></tr>
+            <tr><td>C-009</td><td>David Bowie Jones</td><td>John Watson</td><td>2024-06-04 10:00</td><td>Ginecología</td><td>No asistió</td><td>0</td></tr>
+            <tr><td>C-010</td><td>Carmen Salinas Lozano</td><td>Elizabeth Blackwell</td><td>2024-06-05 13:00</td><td>210</td><td>Programada</td><td>900</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+  </article>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div>
+      <p>&copy; 2026 StarCare Hospital. Sistema de Control Interno Avanzado.</p>
+    </div>
+    <div class="datos-alumno">
+      <p>Desarrollador: <strong>Banda Nathaniel Alexander</strong> | Grupo: <strong>4-I</strong></p>
+      <p>Submódulo: <strong>Programación</strong> | Matrícula: <code>24308051280489</code></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function cambiarPestaña(evento, nombreSeccion) {
+  var pestañas = document.getElementsByClassName("pestana-contenido");
+  for (var i = 0; i < pestañas.length; i++) {
+    pestañas[i].classList.remove("activa");
+  }
+
+  var enlaces = document.querySelectorAll("nav a");
+  for (var i = 0; i < enlaces.length; i++) {
+    enlaces[i].classList.remove("activo");
+  }
+
+  document.getElementById(nombreSeccion).classList.add("activa");
+  evento.currentTarget.classList.add("activo");
+}
+</script>
+
+</body>
+</html>
